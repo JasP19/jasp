@@ -1,256 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="author" content>
-<meta name="description" content="A WASM Rubik's cube site">
-<meta name="keywords" content>
-<meta name="theme-color" content="#2d2c2c">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0, viewport-fit=cover">
-<meta property="og:url" content="http://127.0.0.1:33647/">
-<meta property="og:title" content="JasP">
-<meta property="og:description" content="A WASM Rubik's cube site">
-<meta property="og:type" content="website">
-<meta property="og:image" content="./web/logo.png">
-<title>JasP</title>
-<link type="text/css" rel="preload" href="/app.css" as="style">
-<link rel="preload" href="./web/cube.css" as="style" type="text/css">
-<link rel="icon" href="./web/logo.png">
-<link rel="apple-touch-icon" href="./web/logo.png">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" type="text/css" href="/app.css">
-<link type="text/css" href="./web/cube.css" rel="stylesheet">
-<script defer src="/wasm_exec.js"></script>
-<script defer src="/app.js"></script>
-<script defer src="./web/cube.js"></script>
+  <meta charset="UTF-8">
+  <meta name="description" content="Interactive photorealistic 3D Rubik's cube">
+  <meta name="theme-color" content="#050711">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta property="og:url" content="https://jasp.dev/">
+  <meta property="og:title" content="JasP">
+  <meta property="og:description" content="Interactive photorealistic 3D Rubik's cube">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./assets/logo.png">
+  <title>JasP</title>
+  <link rel="icon" type="image/png" href="./assets/logo.png">
+  <link rel="apple-touch-icon" href="./assets/logo.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles/main.css">
 </head>
 <body>
-<div class="scene" id="scene">
-    <div class="pivot centered" id="pivot" style="transform: rotateX(-35deg) rotateY(-135deg)">
-      <div class="cube" id="cube">
-        <div class="piece">
-          <div class="element left"></div>
-          <div class="element right"></div>
-          <div class="element top"></div>
-          <div class="element bottom"></div>
-          <div class="element back"></div>
-          <div class="element front"></div>
-        </div>
-        <div class="piece">
-          <div class="element left"></div>
-          <div class="element right"></div>
-          <div class="element top"></div>
-          <div class="element bottom"></div>
-          <div class="element back"></div>
-          <div class="element front"></div>
-        </div>
-        <div class="piece">
-          <div class="element left"></div>
-          <div class="element right"></div>
-          <div class="element top"></div>
-          <div class="element bottom"></div>
-          <div class="element back"></div>
-          <div class="element front"></div>
-        </div>
-        <div class="piece">
-          <div class="element left"></div>
-          <div class="element right"></div>
-          <div class="element top"></div>
-          <div class="element bottom"></div>
-          <div class="element back"></div>
-          <div class="element front"></div>
-        </div>
-        <div class="piece">
-          <div class="element left"></div>
-          <div class="element right"></div>
-          <div class="element top"></div>
-          <div class="element bottom"></div>
-          <div class="element back"></div>
-          <div class="element front"></div>
-        </div>
-        <div class="piece">
-          <div class="element left"></div>
-          <div class="element right"></div>
-          <div class="element top"></div>
-          <div class="element bottom"></div>
-          <div class="element back"></div>
-          <div class="element front"></div>
-        </div>
-        <div class="piece">
-          <div class="element left"></div>
-          <div class="element right"></div>
-          <div class="element top"></div>
-          <div class="element bottom"></div>
-          <div class="element back"></div>
-          <div class="element front"></div>
-        </div>
-        <div class="piece">
-          <div class="element left"></div>
-          <div class="element right"></div>
-          <div class="element top"></div>
-          <div class="element bottom"></div>
-          <div class="element back"></div>
-          <div class="element front"></div>
-        </div>
-        <div class="piece">
-          <div class="element left"></div>
-          <div class="element right"></div>
-          <div class="element top"></div>
-          <div class="element bottom"></div>
-          <div class="element back"></div>
-          <div class="element front"></div>
-        </div>
-        <div class="piece">
-          <div class="element left"></div>
-          <div class="element right"></div>
-          <div class="element top"></div>
-          <div class="element bottom"></div>
-          <div class="element back"></div>
-          <div class="element front"></div>
-        </div>
-        <div class="piece">
-          <div class="element left"></div>
-          <div class="element right"></div>
-          <div class="element top"></div>
-          <div class="element bottom"></div>
-          <div class="element back"></div>
-          <div class="element front"></div>
-        </div>
-        <div class="piece">
-          <div class="element left"></div>
-          <div class="element right"></div>
-          <div class="element top"></div>
-          <div class="element bottom"></div>
-          <div class="element back"></div>
-          <div class="element front"></div>
-        </div>
-        <div class="piece">
-          <div class="element left"></div>
-          <div class="element right"></div>
-          <div class="element top"></div>
-          <div class="element bottom"></div>
-          <div class="element back"></div>
-          <div class="element front"></div>
-        </div>
-        <div class="piece">
-          <div class="element left"></div>
-          <div class="element right"></div>
-          <div class="element top"></div>
-          <div class="element bottom"></div>
-          <div class="element back"></div>
-          <div class="element front"></div>
-        </div>
-        <div class="piece">
-          <div class="element left"></div>
-          <div class="element right"></div>
-          <div class="element top"></div>
-          <div class="element bottom"></div>
-          <div class="element back"></div>
-          <div class="element front"></div>
-        </div>
-        <div class="piece">
-          <div class="element left"></div>
-          <div class="element right"></div>
-          <div class="element top"></div>
-          <div class="element bottom"></div>
-          <div class="element back"></div>
-          <div class="element front"></div>
-        </div>
-        <div class="piece">
-          <div class="element left"></div>
-          <div class="element right"></div>
-          <div class="element top"></div>
-          <div class="element bottom"></div>
-          <div class="element back"></div>
-          <div class="element front"></div>
-        </div>
-        <div class="piece">
-          <div class="element left"></div>
-          <div class="element right"></div>
-          <div class="element top"></div>
-          <div class="element bottom"></div>
-          <div class="element back"></div>
-          <div class="element front"></div>
-        </div>
-        <div class="piece">
-          <div class="element left"></div>
-          <div class="element right"></div>
-          <div class="element top"></div>
-          <div class="element bottom"></div>
-          <div class="element back"></div>
-          <div class="element front"></div>
-        </div>
-        <div class="piece">
-          <div class="element left"></div>
-          <div class="element right"></div>
-          <div class="element top"></div>
-          <div class="element bottom"></div>
-          <div class="element back"></div>
-          <div class="element front"></div>
-        </div>
-        <div class="piece">
-          <div class="element left"></div>
-          <div class="element right"></div>
-          <div class="element top"></div>
-          <div class="element bottom"></div>
-          <div class="element back"></div>
-          <div class="element front"></div>
-        </div>
-        <div class="piece">
-          <div class="element left"></div>
-          <div class="element right"></div>
-          <div class="element top"></div>
-          <div class="element bottom"></div>
-          <div class="element back"></div>
-          <div class="element front"></div>
-        </div>
-        <div class="piece">
-          <div class="element left"></div>
-          <div class="element right"></div>
-          <div class="element top"></div>
-          <div class="element bottom"></div>
-          <div class="element back"></div>
-          <div class="element front"></div>
-        </div>
-        <div class="piece">
-          <div class="element left"></div>
-          <div class="element right"></div>
-          <div class="element top"></div>
-          <div class="element bottom"></div>
-          <div class="element back"></div>
-          <div class="element front"></div>
-        </div>
-        <div class="piece">
-          <div class="element left"></div>
-          <div class="element right"></div>
-          <div class="element top"></div>
-          <div class="element bottom"></div>
-          <div class="element back"></div>
-          <div class="element front"></div>
-        </div>
-        <div class="piece">
-          <div class="element left"></div>
-          <div class="element right"></div>
-          <div class="element top"></div>
-          <div class="element bottom"></div>
-          <div class="element back"></div>
-          <div class="element front"></div>
-        </div>
+  <main id="app">
+    <div id="canvas-root" aria-label="Interactive 3D Rubik's Cube"></div>
+
+    <button
+      id="menu-trigger"
+      class="menu-trigger"
+      type="button"
+      aria-label="Menu"
+      aria-expanded="false"
+      aria-controls="menu-popover"
+      aria-haspopup="menu"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <circle cx="5.5" cy="12" r="1.85" />
+        <circle cx="12" cy="12" r="1.85" />
+        <circle cx="18.5" cy="12" r="1.85" />
+      </svg>
+    </button>
+
+    <div id="menu-popover" class="menu-popover" role="menu" aria-label="Cube controls" hidden>
+      <div class="menu-status">
+        <span class="status-pill">
+          <span id="status-dot" class="status-dot is-solved" aria-hidden="true"></span>
+          <span id="status-label">Solved</span>
+        </span>
+        <span id="move-count" class="move-count">0 moves</span>
       </div>
+
+      <div class="menu-divider" role="separator"></div>
+
+      <div class="menu-actions">
+        <button class="menu-item" type="button" role="menuitem" data-action="scramble">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="16 3 21 3 21 8" />
+            <line x1="4" y1="20" x2="21" y2="3" />
+            <polyline points="21 16 21 21 16 21" />
+            <line x1="15" y1="15" x2="21" y2="21" />
+            <line x1="4" y1="4" x2="9" y2="9" />
+          </svg>
+          <span>Scramble</span>
+        </button>
+
+        <button class="menu-item" type="button" role="menuitem" data-action="undo" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 14 4 9l5-5" />
+            <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" />
+          </svg>
+          <span>Undo</span>
+        </button>
+
+        <button class="menu-item" type="button" role="menuitem" data-action="reset">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span>Reset</span>
+        </button>
+
+        <button class="menu-item" type="button" role="menuitem" data-action="reset-view">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M3 12h3m12 0h3M12 3v3m0 12v3" />
+          </svg>
+          <span>Reset View</span>
+        </button>
+      </div>
+
+      <div class="menu-divider" role="separator"></div>
+
+      <p class="menu-caption">
+        Swipe face to turn · Drag space or 2 fingers to orbit · Pinch to zoom
+      </p>
     </div>
-    <div class="credits">
-      <div class="text" style="position: initial">Cube code courtesy of Dmytro Omelyan (https://codepen.io/Omelyan)</div>
+
+    <div id="gesture-hint" class="hud-pill gesture-hint" aria-hidden="true">
+      Swipe a face to turn · Drag space to orbit
     </div>
-  </div>
-  <div id="guide">
-    <div class="anchor" id="anchor3" style="transform: translateZ(3px) translateY(-33.33%) rotate(-270deg) translateY(66.67%)"></div>
-    <div class="anchor" id="anchor2" style="transform: translateZ(3px) translateY(-33.33%) rotate(-180deg) translateY(66.67%)"></div>
-    <div class="anchor" id="anchor1" style="transform: translateZ(3px) translateY(-33.33%) rotate(-90deg) translateY(66.67%)"></div>
-    <div class="anchor" id="anchor0" style="transform: translateZ(3px) translateY(-33.33%) rotate(0deg) translateY(66.67%)"></div>
-  </div>
-<aside id="app-wasm-loader" class="goapp-app-info">
-<img class="goapp-logo goapp-spin" src="./web/logo.png" id="app-wasm-loader-icon">
-<p id="app-wasm-loader-label" class="goapp-label">0%</p>
-</aside>
+
+    <div id="solve-toast" class="hud-pill solve-toast" role="status" aria-live="polite" hidden>
+      Solved
+    </div>
+
+    <section id="webgl-fallback" class="webgl-fallback" role="alert" hidden>
+      <h1>WebGL Unavailable</h1>
+      <p>This interactive 3D Rubik's cube requires WebGL. Please enable hardware acceleration or try a modern browser.</p>
+    </section>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
 </body>
 </html>
