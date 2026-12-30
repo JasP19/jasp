@@ -1,27 +1,22 @@
 {
-  "short_name": "JasP",
   "name": "JasP",
-  "description": "A WASM Rubik's cube site",
+  "short_name": "JasP",
+  "description": "Interactive photorealistic 3D Rubik's cube",
   "icons": [
     {
-      "src": "./web/logo.png",
-      "type": "image/svg+xml",
-      "sizes": "any"
-    },
-    {
-      "src": "./web/logo.png",
-      "type": "image/png",
-      "sizes": "512x512"
-    },
-    {
-      "src": "./web/logo.png",
+      "src": "./assets/logo.png",
       "type": "image/png",
       "sizes": "192x192"
+    },
+    {
+      "src": "./assets/logo.png",
+      "type": "image/png",
+      "sizes": "512x512"
     }
   ],
-  "scope": "/",
-  "start_url": "/",
-  "background_color": "#2d2c2c",
-  "theme_color": "#2d2c2c",
+  "scope": "./",
+  "start_url": "./",
+  "background_color": "#050711",
+  "theme_color": "#050711",
   "display": "standalone"
 }
